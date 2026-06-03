@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 13%;
+
+    /* Danish red #C60C30 */
+    --primary: 348 89% 41%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 33% 96%;
+    --secondary-foreground: 221 51% 16%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* light sky tint */
+    --accent: 201 66% 95%;
+    --accent-foreground: 221 51% 16%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 22% 90%;
+    --input: 214 22% 90%;
+    --ring: 348 89% 41%;
+
+    --radius: 1rem;
+
+    --chart-1: 348 89% 41%;
+    --chart-2: 201 66% 58%;
+    --chart-3: 221 51% 24%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 160 60% 45%;
+  }
+
+  .dark {
+    --background: 221 47% 9%;
+    --foreground: 210 40% 98%;
+
+    --card: 221 45% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 221 45% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 348 89% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 221 39% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 221 39% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 201 50% 22%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 221 30% 22%;
+    --input: 221 30% 22%;
+    --ring: 348 89% 50%;
+
+    --chart-1: 348 89% 55%;
+    --chart-2: 201 66% 60%;
+    --chart-3: 210 60% 70%;
+    --chart-4: 38 92% 55%;
+    --chart-5: 160 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .container-px {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  /* hide scrollbar for horizontal strips */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Leaflet (used in later phases) graceful default */
+.leaflet-container {
+  font-family: inherit;
+}
